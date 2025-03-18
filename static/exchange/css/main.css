@@ -2,30 +2,6 @@ body {
     min-width: 320px;
 }
 
-.top-menu li a::after {
-	content: '';
-	display: block;
-	width: 100%;
-	background-color: #111;
-	height: 1px;
-	transition: all .3s;
-	transform: scale(0);
-}
-
-.top-menu li a:hover::after {
-	transform: scale(1);
-}
-
-.nav-item {
-    margin-left: auto;
-}
-
-.navbar-brand {
-    border: solid 1px;
-    border-radius: 10px;
-    padding: 5px;
-}
-
 /* Добавьте в ваш файл стилей */
 .input-group:hover .input-group-text {
     border-color: #86b7fe;
@@ -76,3 +52,21 @@ body {
     transition: all 0.3s ease;
 }
 
+.navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        transition: all 0.3s ease;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem !important;
+    }
+
+    .nav-link:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    .dropdown-menu {
+        border: none;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
