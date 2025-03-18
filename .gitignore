@@ -1,0 +1,39 @@
+### Python ###
+__pycache__/
+*.pyo
+*.pyd
+.env/
+venv/
+env/
+
+
+### Django ###
+*.sqlite3
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+### Environment ###
+.env
+.env.local
+.env.*.local
+secrets.json
+*.env
+
+### IDE ###
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Frontend (если есть) ###
+node_modules/
+dist/
+*.css.map
+*.js.map

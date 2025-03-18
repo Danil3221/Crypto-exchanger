@@ -1,0 +1,78 @@
+body {
+    min-width: 320px;
+}
+
+.top-menu li a::after {
+	content: '';
+	display: block;
+	width: 100%;
+	background-color: #111;
+	height: 1px;
+	transition: all .3s;
+	transform: scale(0);
+}
+
+.top-menu li a:hover::after {
+	transform: scale(1);
+}
+
+.nav-item {
+    margin-left: auto;
+}
+
+.navbar-brand {
+    border: solid 1px;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* Добавьте в ваш файл стилей */
+.input-group:hover .input-group-text {
+    border-color: #86b7fe;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.input-group .form-control:hover ~ .input-group-text,
+.input-group .form-control:focus ~ .input-group-text {
+    border-color: #86b7fe;
+    background-color: #f8f9fa;
+}
+
+/* Общая подсветка всей группы при наведении */
+.input-group:hover {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+}
+
+/* Убираем стандартную подсветку Bootstrap */
+.form-control:focus {
+    box-shadow: none !important;
+    border-color: #86b7fe !important;
+}
+
+/* Новая подсветка для всей группы */
+.input-group:focus-within {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-radius: 0.375rem;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Стили для иконки при фокусе */
+.input-group:focus-within .input-group-text {
+    border-color: #86b7fe !important;
+    background-color: #f8f9fa !important;
+}
+
+.input-group:focus-within .input-group-text i {
+    color: #0d6efd !important;
+}
+
+/* Состояние при наведении */
+.input-group:hover .input-group-text {
+    border-color: #86b7fe;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
