@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50" width="150" height="50">
+    <style>
+        /* Базовые настройки анимации */
+        .pulse-wave {
+            animation: wave-flow 10s linear infinite;
+            stroke-dasharray: 120;
+            stroke-dashoffset: 1000;
+        }
+
+        .logo-text {
+            animation: text-glow 3s ease-in-out infinite;
+        }
+
+        /* Ключевые кадры */
+        @keyframes wave-flow {
+            0% {
+                stroke-dashoffset: 1000;
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                stroke-dashoffset: -1000;
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes text-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 2px rgba(108, 91, 235, 0.3));
+                transform: translateY(0);
+            }
+            50% {
+                filter: drop-shadow(0 0 8px rgba(108, 91, 235, 0.6));
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+
+    <!-- Текст логотипа -->
+    <text class="logo-text" x="0" y="35" font-family="Arial" font-size="30" fill="#6C5BEB">
+        Pulse
+        <tspan fill="#42E6FF">Shift</tspan>
+    </text>
+
+    <!-- Волна -->
+    <path class="pulse-wave"
+          d="M0 45 Q30 30 60 45 T120 45"
+          stroke="#00FF88"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none">
+        <animate attributeName="stroke"
+                 values="#00FF88;#6C5BEB;#00FF88"
+                 dur="5s"
+                 repeatCount="indefinite"/>
+    </path>
+</svg>
