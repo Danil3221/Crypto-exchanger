@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <!-- Заголовок -->
+                <h2 class="display-4 mb-4 about-title">
+                    <i class="bi bi-rocket-takeoff me-3"></i>О нашем сервисе
+                </h2>
+
+                <!-- Основной текст -->
+                <div class="about-content shadow-lg p-4 mb-5 rounded-3">
+                    <p class="lead text-muted mb-4">
+                        PulseShift - это современная платформа для мгновенного обмена криптовалют,
+                        основанная в 2023 году. Мы стремимся сделать цифровые активы доступными
+                        для каждого.
+                    </p>
+
+                    <!-- Преимущества -->
+                    <div class="row features-grid g-4">
+                        <!-- Блок 1 -->
+                        <div class="col-md-6">
+                            <div class="feature-card p-3 h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-shield-lock fs-1 text-primary"></i>
+                                </div>
+                                <h3 class="h5">Безопасность</h3>
+                                <p class="text-muted small">
+                                    Многоуровневая защита и холодное хранение активов
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Блок 2 -->
+                        <div class="col-md-6">
+                            <div class="feature-card p-3 h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-lightning-charge fs-1 text-primary"></i>
+                                </div>
+                                <h3 class="h5">Скорость</h3>
+                                <p class="text-muted small">
+                                    Среднее время обмена - менее 3 минут
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Цитата -->
+                <blockquote class="blockquote mb-5">
+                    <p class="mb-0 quote-text">
+                        "Наша миссия - создать мост между традиционными финансами
+                        и миром блокчейн-технологий"
+                    </p>
+                    <footer class="blockquote-footer mt-2">Основатель Алексей Владимирович Грушин</footer>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+<style>
+    /* Кастомные стили */
+    .about-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .about-title {
+        color: #2a2a2a;
+        text-shadow: 2px 2px 4px rgba(108,91,235,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .about-title:hover {
+        transform: translateY(-2px);
+    }
+
+    .feature-card {
+        border: 1px solid rgba(108,91,235,0.1);
+        border-radius: 15px;
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(108,91,235,0.1);
+    }
+
+    .quote-text {
+        font-size: 1.2rem;
+        color: #4a4a4a;
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .quote-text::before {
+        content: "“";
+        font-size: 4rem;
+        position: absolute;
+        left: -1.5rem;
+        top: -1.5rem;
+        color: #6C5BEB;
+        opacity: 0.2;
+    }
+
+    @media (max-width: 768px) {
+        .about-title {
+            font-size: 2rem;
+        }
+
+        .quote-text {
+            font-size: 1rem;
+        }
+    }
+</style>
