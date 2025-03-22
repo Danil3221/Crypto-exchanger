@@ -144,4 +144,7 @@ MESSAGE_TAGS = {
     messages.INFO: 'info',
 }
 
+
+ADDRESS = 'https://pulseshift.ru'
+
 LOGIN_REDIRECT_URL = reverse_lazy('exchange:index')
