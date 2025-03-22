@@ -3,10 +3,11 @@ from django.contrib.auth import logout, authenticate, login
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import View
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LoginView
 from django.views.generic import CreateView
 
 from app_users.forms import LoginForm, RegisterForm
+from app_users.models import Profile
 
 
 class CustomLogoutView(View):
@@ -33,6 +34,7 @@ class CustomRegisterView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
+        Profile.objects.create(user=self.object, agree_to_terms=form.cleaned_data['agree_to_terms'])
         username = form.cleaned_data.get('username')
         password = form.cleaned_data.get('password1')
         user = authenticate(self.request, username=username, password=password)
