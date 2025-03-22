@@ -48,20 +48,3 @@ def index(request):
         form = ExchangeForm()
 
     return render(request, 'exchange/index.html', {'form': form})
-
-
-def about_us(request):
-    return render(request, 'exchange/about-us.html')
-
-
-def history(request):
-    exchanges = Exchange.objects.filter(user=request.user).order_by('-created_at')
-    return render(request, 'exchange/history.html', {'exchanges': exchanges})
-
-
-class AboutUsView(View):
-    template_name = 'exchange/about-us.html'
-
-    def get(self, request):
-        return render(request, self.template_name)
-

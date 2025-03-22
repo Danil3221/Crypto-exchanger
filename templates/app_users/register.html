@@ -28,7 +28,6 @@
                             <label for="{{ form.username.id_for_label }}" class="form-label">
                                 Логин
                             </label>
-
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="bi bi-person-fill"></i>
@@ -56,56 +55,69 @@
                             </div>
                             {% if form.email.errors %}
                                 <div class="invalid-feedback d-block">
-                                {{ form.email.errors.0 }}
-                                <div>
+                                    {{ form.email.errors.0 }}
+                                </div>
                             {% endif %}
-                            </div>
+                        </div>
 
 
-                            <!-- Поле: Пароль -->
-                            <div class="mb-3">
-                                <label for="{{ form.password1.id_for_label }}" class="form-label">
-                                    Пароль
-                                </label>
-                                <div class="input-group">
+                        <!-- Поле: Пароль -->
+                        <div class="mb-3">
+                            <label for="{{ form.password1.id_for_label }}" class="form-label">
+                                Пароль
+                            </label>
+                            <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="bi bi-lock-fill"></i>
                                 </span>
-                                    {{ form.password1 }}
-                                    <span class="input-group-text password-toggle">
-                                    <i class="bi bi-eye-slash"></i>
-                                </span>
-                                </div>
-                                {% if form.password1.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ form.password1.errors.0 }}
-                                    </div>
-                                {% endif %}
+                                {{ form.password1 }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
                             </div>
+                            {% if form.password1.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.password1.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
 
-                            <!-- Поле: Подтверждение пароля -->
-                            <div class="mb-3">
-                                <label for="{{ form.password2.id_for_label }}" class="form-label">
-                                    Подтвердите пароль
-                                </label>
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                    <i class="bi bi-shield-lock-fill"></i>
-                                </span>
-                                    {{ form.password2 }}
-                                    <span class="input-group-text password-toggle">
-                                    <i class="bi bi-eye-slash"></i>
-                                </span>
-                                </div>
-                                {% if form.password2.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ form.password2.errors.0 }}
-                                    </div>
-                                {% endif %}
+                        <!-- Поле: Подтверждение пароля -->
+                        <div class="mb-3">
+                            <label for="{{ form.password2.id_for_label }}" class="form-label">
+                                Подтвердите пароль
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </span>
+                                {{ form.password2 }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100 py-2 mt-2">
-                                <i class="bi bi-person-plus-fill me-2"></i>Зарегистрироваться
-                            </button>
+                            {% if form.password2.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.password2.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-2 form-check">
+                            {{ form.agree_to_terms }}
+                            <label class="form-check-label " for="{{ form.agree_to_terms.id_for_label }}">
+                                Я согласен с <a href='{% url 'app_reference:terms' %}' target='_blank'>Условиями сервиса</a>
+                            </label>
+                        </div>
+                        {% if form.agree_to_terms.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.agree_to_terms.errors.0 }}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 mt-2">
+                            <i class="bi bi-person-plus-fill me-2"></i>Зарегистрироваться
+                        </button>
                     </form>
                     <div class="text-center mt-2 pt-2 border-top">
                         <p class="text-muted mb-0">Уже есть аккаунт?</p>

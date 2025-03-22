@@ -98,3 +98,17 @@ body {
     filter: drop-shadow(0 0 8px #42E6FF);
 }
 
+.form-check-input:checked {
+    background-color: #6C5BEB;
+    border-color: #6C5BEB;
+}
+
+.form-check-label a {
+    color: #6C5BEB;
+    text-decoration: underline;
+    transition: all 0.2s;
+}
+
+.form-check-label a:hover {
+    color: #4a3cad;
+}

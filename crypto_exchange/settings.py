@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 
 from django.contrib import messages
+from django.urls import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -42,6 +43,7 @@ INSTALLED_APPS = [
 
     'exchange',
     'app_users',
+    'app_reference',
 ]
 
 MIDDLEWARE = [
@@ -134,8 +136,6 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = 'index'
-LOGOUT_REDIRECT_URL = 'index'
 
 MESSAGE_TAGS = {
     messages.SUCCESS: 'success',
@@ -143,3 +143,5 @@ MESSAGE_TAGS = {
     messages.WARNING: 'warning',
     messages.INFO: 'info',
 }
+
+LOGIN_REDIRECT_URL = reverse_lazy('exchange:index')
