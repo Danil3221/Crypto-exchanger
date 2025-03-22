@@ -4,7 +4,7 @@ body {
 
 /* Добавьте в ваш файл стилей */
 .input-group:hover .input-group-text {
-    border-color: #86b7fe;
+    border-color: #152030;
     background-color: #f8f9fa;
     transition: all 0.3s ease;
 }
@@ -88,11 +88,11 @@ body {
 
 .logo {
     cursor: pointer;
-    transition: transform 0.1s;
+    transition: transform 0.3s;
 }
 
 .logo:hover {
-    transform: scale(10);
+    transform: scale(1.1);
 }
 .logo--active {
     filter: drop-shadow(0 0 8px #42E6FF);
