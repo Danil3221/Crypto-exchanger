@@ -83,7 +83,15 @@ body {
 }
 
 .pulse-icon--active {
-    filter: drop-shadow(0 0 8px #42E6FF);
+    transform: rotate(15deg);
+    filter: drop-shadow(0 0 12px #42E6FF);
+    transition: all 0.3s ease;
+}
+
+.logo--active .pulse-wave {
+  stroke: #6C5BEB !important;
+  stroke-width: 3px;
+  animation-duration: 2s;
 }
 
 .logo {
@@ -111,4 +119,12 @@ body {
 
 .form-check-label a:hover {
     color: #4a3cad;
+}
+
+.btn-primary {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
 }

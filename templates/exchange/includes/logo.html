@@ -2,13 +2,46 @@
     <style>
         /* Базовые настройки анимации */
         .pulse-wave {
-            animation: wave-flow 10s linear infinite;
-            stroke-dasharray: 120;
-            stroke-dashoffset: 1000;
+            animation: pulse 1.5s infinite;
+        }
+
+        .pulse-wave {
+            will-change: opacity, stroke;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
         }
 
         .logo-text {
             animation: text-glow 3s ease-in-out infinite;
+        }
+
+        @-webkit-keyframes wave-flow {
+            0% {
+                stroke-dashoffset: 1000;
+                opacity: 0.8;
+            }
+            100% {
+                stroke-dashoffset: -1000;
+                opacity: 0.8;
+            }
+        }
+
+        @-moz-keyframes wave-flow {
+            0% {
+                stroke-dashoffset: 1000;
+                opacity: 0.8;
+            }
+            100% {
+                stroke-dashoffset: -1000;
+                opacity: 0.8;
+            }
         }
 
         /* Ключевые кадры */
@@ -16,9 +49,6 @@
             0% {
                 stroke-dashoffset: 1000;
                 opacity: 0.8;
-            }
-            50% {
-                opacity: 1;
             }
             100% {
                 stroke-dashoffset: -1000;
