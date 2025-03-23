@@ -43,7 +43,7 @@
                     <li class="nav-item">
                         <a class="nav-link {% if request.path == '/terms/' %}active{% endif %}"
                            href="{% url 'app_reference:terms' %}">
-                             <i class="bi bi-file-earmark-lock2"></i> Правила
+                            <i class="bi bi-file-earmark-lock2"></i> Правила
                         </a>
                     </li>
                 </ul>
@@ -67,16 +67,17 @@
             </div>
         </div>
     </nav>
-    {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    {% endfor %}
 </header>
+
 <div class="container pt-5 mt-4">
     <div class="row">
         <div class="col">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
             {% block content %}
 
             {% endblock %}
