@@ -13,7 +13,7 @@ class Currency(models.Model):
 
 
 class Exchange(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
     from_currency = models.ForeignKey(Currency, related_name='from_currency', on_delete=models.CASCADE)
     to_currency = models.ForeignKey(Currency, related_name='to_currency', on_delete=models.CASCADE)
     amount = models.DecimalField(max_digits=20, decimal_places=8)

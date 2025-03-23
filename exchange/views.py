@@ -20,31 +20,31 @@ def fetch_rates():
     Currency.objects.update_or_create(symbol='ETH', defaults={'name': 'Ethereum', 'rate': eth_rate})
 
 
-def index(request):
-    fetch_rates()  # Обновляем курсы при каждом запросе (для примера)
+class ExchangeView(View):
+    form_class = ExchangeForm
+    template_name = 'exchange/index.html'
 
-    if request.method == 'POST':
-        form = ExchangeForm(request.POST)
+    def get(self, request):
+        form = self.form_class()
+        return render(request, self.template_name, {'form': form})
+
+    def post(self, request):
+        form = self.form_class(request.POST)
         if form.is_valid():
             from_currency = form.cleaned_data['from_currency']
             to_currency = form.cleaned_data['to_currency']
             amount = form.cleaned_data['amount']
-
             # Конвертация: from_currency → USD → to_currency
             usd_amount = amount * from_currency.rate
             converted_amount = usd_amount / to_currency.rate
-
-            # Сохраняем операцию
             Exchange.objects.create(
-                user=request.user,
+                user=[None, request.user][request.user.is_authenticated],
                 from_currency=from_currency,
                 to_currency=to_currency,
                 amount=amount,
                 converted_amount=converted_amount
             )
+            return redirect('exchange:index')
+        else:
+            return render(request, self.template_name, {'form': form})
 
-            return redirect('history')
-    else:
-        form = ExchangeForm()
-
-    return render(request, 'exchange/index.html', {'form': form})
