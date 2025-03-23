@@ -12,7 +12,7 @@
                         <h5 class="mb-3"><i class="bi bi-journal-bookmark me-2"></i>Содержание</h5>
                         <nav class="nav flex-column">
                             <a class="nav-link scroll-link active" href="#general">1. Ключевые определения, понятия и термины</a>
-                            <a class="nav-link scroll-link" href="#operations">2. Порядок операций</a>
+                            <a class="nav-link scroll-link" href="#operations">2. Предмет соглашения. Порядок его вступления в силу</a>
                             <a class="nav-link scroll-link" href="#responsibility">3. Ответственность</a>
                             <a class="nav-link scroll-link" href="#privacy">4. Конфиденциальность</a>
                         </nav>
@@ -42,16 +42,18 @@
                         <!-- Раздел 2 -->
                         <article id="operations" class="mb-5">
                             <h2 class="h4 mb-3 section-title">
-                                <i class="bi bi-arrow-repeat me-2"></i>2. Порядок операций
+                                <i class="bi bi-arrow-repeat me-2"></i>2. Предмет соглашения. Порядок его вступления в силу.
                             </h2>
-                            <div class="steps">
-                                <div class="step-card p-3 mb-3">
-                                    <div class="step-number">01</div>
-                                    <h3 class="h6">Создание заявки</h3>
-                                    <p class="text-muted small">Пользователь выбирает валюты и суммы...</p>
-                                </div>
-                                <!-- Добавьте другие шаги -->
-                            </div>
+                            {% include 'app_reference/includes/subject-of-the-agreement.html' %}
+{#                            <div class="steps">#}
+{#                                <div class="step-card p-3 mb-3">#}
+{#                                    <div class="step-number">01</div>#}
+{#                                    <h3 class="h6">Создание заявки</h3>#}
+{#                                    <p class="text-muted small">Пользователь выбирает валюты и суммы...</p>#}
+{#                                </div>#}
+{#                                <!-- Добавьте другие шаги -->#}
+{#                            </div>#}
+
                         </article>
 
                         <!-- Раздел 3 -->
