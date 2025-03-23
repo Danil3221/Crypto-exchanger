@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.views import View
 
-from .models import Currency, Exchange
+from .models import Currency, Order
 from .forms import ExchangeForm
 import requests
 
@@ -37,12 +37,12 @@ class ExchangeView(View):
             # Конвертация: from_currency → USD → to_currency
             usd_amount = amount * from_currency.rate
             converted_amount = usd_amount / to_currency.rate
-            Exchange.objects.create(
+            Order.objects.create(
                 user=[None, request.user][request.user.is_authenticated],
-                from_currency=from_currency,
-                to_currency=to_currency,
-                amount=amount,
-                converted_amount=converted_amount
+                currency_from=from_currency,
+                currency_to=to_currency,
+                amount_from=amount,
+                amount_to=converted_amount
             )
             return redirect('exchange:index')
         else:
