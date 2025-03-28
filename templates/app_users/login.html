@@ -21,19 +21,17 @@
                             </div>
                         {% endif %}
 
-                        <!-- Поле username -->
+                        <!-- Поле: Email -->
                         <div class="mb-3">
                             <label for="{{ form.username.id_for_label }}" class="form-label">
-                                Логин
+                                Email
                             </label>
-
                             <div class="input-group">
                                 <span class="input-group-text">
-                                    <i class="bi bi-person-fill"></i>
+                                    <i class="bi bi-envelope-fill"></i>
                                 </span>
                                 {{ form.username }}
                             </div>
-
                             {% if form.username.errors %}
                                 <div class="invalid-feedback d-block">
                                     {{ form.username.errors.0 }}
@@ -41,8 +39,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Поле password -->
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label for="{{ form.password.id_for_label }}" class="form-label">
                                 Пароль
                             </label>
@@ -51,10 +48,13 @@
                                     <i class="bi bi-lock-fill"></i>
                                 </span>
                                 {{ form.password }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
                             </div>
                             {% if form.password.errors %}
                                 <div class="invalid-feedback d-block">
-                                    {{ form.password.errors.0 }}
+                                    {{ form.password1.errors.0 }}
                                 </div>
                             {% endif %}
                         </div>

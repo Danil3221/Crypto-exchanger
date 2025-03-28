@@ -148,3 +148,8 @@ MESSAGE_TAGS = {
 ADDRESS = 'https://pulseshift.ru'
 
 LOGIN_REDIRECT_URL = reverse_lazy('exchange:index')
+
+AUTH_USER_MODEL = 'app_users.Buyer'
+
+AUTHENTICATION_BACKENDS = ['django.contrib.auth.backends.ModelBackend',
+                           'app_users.authenticate.EmailAuthBackend']

@@ -1,5 +1,8 @@
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.contrib.auth.models import User
+
+from crypto_exchange import settings
 
 
 class Currency(models.Model):
@@ -13,7 +16,7 @@ class Currency(models.Model):
 
 
 class Order(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, verbose_name='Пользователь')
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, null=True, blank=True, verbose_name='Пользователь')
     currency_from = models.ForeignKey(Currency, related_name='from_currency', on_delete=models.CASCADE, verbose_name='Валюта отправления')
     currency_to = models.ForeignKey(Currency, related_name='to_currency', on_delete=models.CASCADE, verbose_name='Валюта получения')
     amount_from = models.DecimalField(max_digits=20, decimal_places=8, verbose_name='Сумма отправления')

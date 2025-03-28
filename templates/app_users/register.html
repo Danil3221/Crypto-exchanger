@@ -23,25 +23,6 @@
                             </div>
                         {% endif %}
 
-                        <!-- Поле: Имя пользователя -->
-                        <div class="mb-3">
-                            <label for="{{ form.username.id_for_label }}" class="form-label">
-                                Логин
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                    <i class="bi bi-person-fill"></i>
-                                </span>
-                                {{ form.username }}
-                            </div>
-                            {% if form.username.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.username.errors.0 }}
-                                </div>
-                            {% endif %}
-                        </div>
-
-
                         <!-- Поле: Email -->
                         <div class="mb-3">
                             <label for="{{ form.email.id_for_label }}" class="form-label">
@@ -56,49 +37,6 @@
                             {% if form.email.errors %}
                                 <div class="invalid-feedback d-block">
                                     {{ form.email.errors.0 }}
-                                </div>
-                            {% endif %}
-                        </div>
-
-
-                        <!-- Поле: Пароль -->
-                        <div class="mb-3">
-                            <label for="{{ form.password1.id_for_label }}" class="form-label">
-                                Пароль
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                    <i class="bi bi-lock-fill"></i>
-                                </span>
-                                {{ form.password1 }}
-                                <span class="input-group-text password-toggle">
-                                <i class="bi bi-eye-slash"></i>
-                            </span>
-                            </div>
-                            {% if form.password1.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.password1.errors.0 }}
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Поле: Подтверждение пароля -->
-                        <div class="mb-3">
-                            <label for="{{ form.password2.id_for_label }}" class="form-label">
-                                Подтвердите пароль
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                <i class="bi bi-shield-lock-fill"></i>
-                            </span>
-                                {{ form.password2 }}
-                                <span class="input-group-text password-toggle">
-                                <i class="bi bi-eye-slash"></i>
-                            </span>
-                            </div>
-                            {% if form.password2.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.password2.errors.0 }}
                                 </div>
                             {% endif %}
                         </div>

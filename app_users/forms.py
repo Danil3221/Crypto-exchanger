@@ -1,30 +1,35 @@
 # forms.py
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.contrib.auth.models import User
-from django.utils.safestring import mark_safe
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm
 
 
 class LoginForm(AuthenticationForm):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        # Стилизация поля username
-        self.fields['username'].widget.attrs.update({
+    username = forms.EmailField(
+        label='Email',
+        widget=forms.EmailInput(attrs={
             'class': 'form-control',
-            'placeholder': 'Введите ваш логин',
-            'autocomplete': 'username',
-        })
+            'placeholder': 'example@mail.com',
+        }),
+        error_messages={'required': 'Введите ваш логин',
+                        'invalid': 'Неверный формат электронной почты',
+                        'unique': 'Введите правильный адрес электронной почты'})
 
-        # Стилизация поля password
-        self.fields['password'].widget.attrs.update({
+    password = forms.CharField(
+        label='Пароль',
+        widget=forms.PasswordInput(attrs={
             'class': 'form-control',
-            'placeholder': 'Введите пароль',
+            'placeholder': 'Пароль',
             'autocomplete': 'current-password',
-        })
+        }
+        ))
+
+    class Meta:
+        model = get_user_model()
+        fields = 'email', 'password'
 
 
-class RegisterForm(UserCreationForm):
+class RegisterForm(forms.ModelForm):
     email = forms.EmailField(
         label='Email',
         widget=forms.EmailInput(attrs={
@@ -39,26 +44,6 @@ class RegisterForm(UserCreationForm):
         error_messages={'required': 'Вы должны принять условия сервиса'}
     )
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        # Стилизация поля username
-        self.fields['password1'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'Пароль',
-        })
-
-        # Стилизация поля password
-        self.fields['password2'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'Подтверждение пароля',
-        })
-
-        self.fields['username'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'Введите имя пользователя'
-        })
-
     class Meta:
-        model = User
-        fields = ('username', 'email', 'password1', 'password2', 'agree_to_terms')
+        model = get_user_model()
+        fields = 'email', 'agree_to_terms'
