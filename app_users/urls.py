@@ -9,5 +9,6 @@ urlpatterns = [
     path('logout/', CustomLogoutView.as_view(), name='logout'),
     path('register/', CustomRegisterView.as_view(), name='register'),
     path('registration_confirm/<token>/', registration_confirm, name='registration_confirm'),
-    path('password_reset', CustomPasswordResetView.as_view(), name='password_reset'),
+
+    path('password_reset/', CustomPasswordResetView.as_view(), name='password_reset'),
 ]

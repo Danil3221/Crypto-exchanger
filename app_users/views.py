@@ -12,7 +12,7 @@ from django.views import View
 from django.contrib.auth.views import LoginView, PasswordResetView
 from django.views.generic import FormView
 
-from app_users.forms import LoginForm, RegisterForm
+from app_users.forms import LoginForm, RegisterForm, CustomPasswordResetForm
 from app_users.models import Buyer
 from crypto_exchange import settings
 
@@ -24,7 +24,6 @@ class CustomLogoutView(View):
 
 
 class CustomLoginView(LoginView):
-    template_name = 'app_users/login.html'
     form_class = LoginForm
     redirect_authenticated_user = True
 
@@ -34,13 +33,13 @@ class CustomLoginView(LoginView):
 
 
 class CustomPasswordResetView(PasswordResetView):
-    pass
+    form_class = CustomPasswordResetForm
 
 
 class CustomRegisterView(FormView):
     form_class = RegisterForm
     success_url = reverse_lazy('app_users:login')
-    template_name = 'app_users/register.html'
+    template_name = 'registration/register.html'
 
     def form_valid(self, form):
         buyer, created = Buyer.objects.get_or_create(email=form.cleaned_data['email'],
@@ -97,5 +96,3 @@ def registration_confirm(request, token):
         messages.error(request, 'Ссылка уже не действительна. Повторите регистрацию.')
 
         return redirect(to=reverse_lazy('app_users:register'))
-
-

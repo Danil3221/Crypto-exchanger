@@ -1,7 +1,7 @@
 # forms.py
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm, SetPasswordMixin
 
 
 class LoginForm(AuthenticationForm):
@@ -10,6 +10,7 @@ class LoginForm(AuthenticationForm):
         widget=forms.EmailInput(attrs={
             'class': 'form-control',
             'placeholder': 'example@mail.com',
+            'autocomplete': 'email',
         }),
         error_messages={'required': 'Введите ваш логин',
                         'invalid': 'Неверный формат электронной почты',
@@ -36,7 +37,6 @@ class RegisterForm(forms.ModelForm):
             'class': 'form-control',
             'placeholder': 'example@mail.com'
         }),
-        # error_messages={'unique': 'Пользователь с таким email уже существует!',}
     )
 
     agree_to_terms = forms.BooleanField(
@@ -72,3 +72,10 @@ class RegisterForm(forms.ModelForm):
             self.instance.validate_unique(exclude=exclude)
         except forms.ValidationError as e:
             self._update_errors(e)
+
+
+class CustomPasswordResetForm(PasswordResetForm):
+    email = forms.EmailField(label='Email', max_length=254,
+                             widget=forms.EmailInput(attrs={'class': 'form-control',
+                                                            'placeholder': 'example@mail.com',
+                                                            'auto_complete': 'email'}))
