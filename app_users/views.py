@@ -43,7 +43,8 @@ class CustomRegisterView(FormView):
     template_name = 'app_users/register.html'
 
     def form_valid(self, form):
-        buyer, created = Buyer.objects.get_or_create(email=form.cleaned_data['email'])
+        buyer, created = Buyer.objects.get_or_create(email=form.cleaned_data['email'],
+                                                     agree_to_terms=form.cleaned_data['agree_to_terms'])
         new_password = None
 
         if created:
@@ -64,6 +65,8 @@ class CustomRegisterView(FormView):
             message = f'Перейдите по ссылке для подтверждения регистрации: {confirm_link}\n'
             if new_password:
                 message += f'\nВаш пароль: {new_password}\n'
+            else:
+                message += '\nВаш пароль в первом письме'
 
             send_mail(subject='Подтверждение регистрации',
                       message=message,

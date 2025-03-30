@@ -135,8 +135,7 @@ CACHES = {
 }
 
 DV_USER_AGREE_TO_TERMS_KEY = 'user_agree_to_terms_{token}'
-# DV_USER_AGREE_TO_TERMS_TIMEOUT = 300 # 5 минут
-DV_USER_AGREE_TO_TERMS_TIMEOUT = 5 # 5 минут
+DV_USER_AGREE_TO_TERMS_TIMEOUT = 300 # 5 минут
 
 
 # User login settings

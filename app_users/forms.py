@@ -35,8 +35,8 @@ class RegisterForm(forms.ModelForm):
         widget=forms.EmailInput(attrs={
             'class': 'form-control',
             'placeholder': 'example@mail.com'
-        })
-
+        }),
+        # error_messages={'unique': 'Пользователь с таким email уже существует!',}
     )
 
     agree_to_terms = forms.BooleanField(
@@ -48,3 +48,27 @@ class RegisterForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
         fields = 'email', 'agree_to_terms'
+
+    def clean_email(self):
+        email = self.cleaned_data['email']
+
+        # Проверяем уникальность только среди активных пользователей
+        queryset = get_user_model().objects.filter(email=email, is_active=True)
+
+        if self.instance.pk:
+            queryset = queryset.exclude(pk=self.instance.pk)
+
+        if queryset.exists():
+            raise forms.ValidationError("Email занят активным пользователем.")
+
+        return email
+
+    def validate_unique(self):
+        # Пропускаем стандартную проверку уникальности для поля email
+        # (остальные проверки unique выполняются)
+        exclude = self._get_validation_exclusions()
+        exclude.add('email')  # Исключаем email из стандартной проверки
+        try:
+            self.instance.validate_unique(exclude=exclude)
+        except forms.ValidationError as e:
+            self._update_errors(e)
