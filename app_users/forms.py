@@ -36,6 +36,7 @@ class RegisterForm(forms.ModelForm):
             'class': 'form-control',
             'placeholder': 'example@mail.com'
         })
+
     )
 
     agree_to_terms = forms.BooleanField(

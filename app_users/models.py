@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User, AbstractUser, UserManager
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class CustomUserManager(UserManager):
@@ -29,22 +30,17 @@ class Buyer(AbstractUser):
                                          error_messages={
                                              "required": "Вы должны согласиться на обработку персональных данных",
                                          }, )
-    username = models.CharField(
-        "username",
-        max_length=150,
-        help_text=
-        "Обязательно. Не более 150 символов. Только буквы, цифры и @/./+/-/_."
-        ,
-        validators=[AbstractUser.username_validator],
-        error_messages={
-            "unique": "Пользователь с таким именем уже существует.",
-        },
-        null=True,
-        blank=True,
+
+    is_active = models.BooleanField(
+        _("active"),
+        default=False,
+        help_text=_(
+            "Designates whether this user should be treated as active. "
+            "Unselect this instead of deleting accounts."
+        ),
     )
 
+    username = None
     usermanager = CustomUserManager()
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
-
-
