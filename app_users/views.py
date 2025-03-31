@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import logout, login
 from django.core.cache import cache
 from django.core.mail import send_mail
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import View
 from django.contrib.auth.views import LoginView, PasswordResetView
@@ -69,7 +69,7 @@ class CustomRegisterView(FormView):
 
             send_mail(subject='Подтверждение регистрации',
                       message=message,
-                      from_email='danildomnin@yandex.ru',
+                      from_email=settings.DEFAULT_FROM_EMAIL,
                       recipient_list=[buyer.email])
 
         messages.success(self.request,

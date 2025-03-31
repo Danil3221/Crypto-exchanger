@@ -16,3 +16,15 @@ redis==5.2.1
 requests==2.32.3
 sqlparse==0.5.3
 urllib3==2.3.0
+asgiref==3.8.1
+certifi==2025.1.31
+charset-normalizer==3.4.1
+Django==5.1.7
+django-redis==5.4.0
+django-widget-tweaks==1.5.0
+idna==3.10
+python-dotenv==1.1.0
+redis==5.2.1
+requests==2.32.3
+sqlparse==0.5.3
+urllib3==2.3.0
