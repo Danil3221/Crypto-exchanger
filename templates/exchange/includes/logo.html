@@ -1,94 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50" width="150" height="50" class="logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 60" width="220" height="60" class="logo">
     <style>
-        /* Базовые настройки анимации */
-        .pulse-wave {
-            animation: pulse 1.5s infinite;
-        }
-
-        .pulse-wave {
-            will-change: opacity, stroke;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 0.5;
-            }
-            50% {
-                opacity: 1;
-            }
-        }
-
         .logo-text {
-            animation: text-glow 3s ease-in-out infinite;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 26px;
         }
-
-        @-webkit-keyframes wave-flow {
-            0% {
-                stroke-dashoffset: 1000;
-                opacity: 0.8;
-            }
-            100% {
-                stroke-dashoffset: -1000;
-                opacity: 0.8;
-            }
+        .waves {
+            animation: wave 3s ease-in-out infinite;
         }
-
-        @-moz-keyframes wave-flow {
-            0% {
-                stroke-dashoffset: 1000;
-                opacity: 0.8;
-            }
-            100% {
-                stroke-dashoffset: -1000;
-                opacity: 0.8;
-            }
-        }
-
-        /* Ключевые кадры */
-        @keyframes wave-flow {
-            0% {
-                stroke-dashoffset: 1000;
-                opacity: 0.8;
-            }
-            100% {
-                stroke-dashoffset: -1000;
-                opacity: 0.8;
-            }
-        }
-
-        @keyframes text-glow {
-            0%, 100% {
-                filter: drop-shadow(0 0 2px rgba(108, 91, 235, 0.3));
-                transform: translateY(0);
-            }
-            50% {
-                filter: drop-shadow(0 0 8px rgba(108, 91, 235, 0.6));
-                transform: translateY(-1px);
-            }
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
     </style>
 
-    <!-- Текст логотипа -->
-    <text class="logo-text" x="0" y="35" font-family="Arial" font-size="30" fill="#6C5BEB">
-        Pulse
-        <tspan fill="#42E6FF">Shift</tspan>
-    </text>
+    <!-- Весы и волны -->
+    <g transform="translate(15 18)" class="waves">
+        <path fill="#3B82F6" d="M25 10L40 30 25 50 10 30Z"></path>
+        <path fill="#3B82F6" opacity="0.8" d="M15 20L30 40 15 60 0 40Z"></path>
+        <circle cx="25" cy="30" r="4" fill="#FFF"></circle>
+    </g>
 
-    <!-- Волна -->
-    <path class="pulse-wave"
-          d="M0 45 Q30 30 60 45 T120 45"
-          stroke="#00FF88"
-          stroke-width="2"
-          stroke-linecap="round"
-          fill="none">
-        <animate attributeName="stroke"
-                 values="#00FF88;#6C5BEB;#00FF88"
-                 dur="5s"
-                 repeatCount="indefinite"/>
-    </path>
+    <!-- Текст -->
+    <text x="46" y="42" class="logo-text">
+        <tspan fill="#1E3A8A">FAIR</tspan>
+        <tspan fill="#3B82F6" dx="10">SWAP</tspan>
+    </text>
 </svg>
-<script>
-    document.querySelector('.logo').addEventListener('click', function () {
-        this.classList.toggle('pulse-icon--active');
-    });
-</script>

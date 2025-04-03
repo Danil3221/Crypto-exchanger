@@ -128,3 +128,10 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
 }
+
+.logo {
+    transition: transform 0.3s;
+}
+.logo:hover {
+    transform: scale(1.05);
+}
