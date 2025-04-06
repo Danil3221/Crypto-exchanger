@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'exchange',
     'app_users',
     'app_reference',
+    'app_home',
 ]
 
 MIDDLEWARE = [

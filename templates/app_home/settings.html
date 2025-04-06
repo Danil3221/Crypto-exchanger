@@ -1,0 +1,94 @@
+{% extends 'app_home/home_base.html' %}
+
+{% load widget_tweaks %}
+{% block content_home %}
+<div class="row justify-content-center">
+        <div class="col-md-6 col-lg-6">
+            <div class="card shadow mt-1">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">
+                        Изменение пароля
+                    </h2>
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Обработка общих ошибок -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+
+                        <div class="mb-1">
+                            <label for="{{ form.old_password.id_for_label }}" class="form-label">
+                                Старый пароль
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+                                {{ form.old_password|add_class:"form-control"|attr:"placeholder:Введите старый пароль"  }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
+                            </div>
+                            {% if form.old_password.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.old_password.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-1">
+                            <label for="{{ form.new_password1.id_for_label }}" class="form-label">
+                                Новый пароль
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+                                {{ form.new_password1|add_class:"form-control"|attr:"placeholder:Введите новый пароль"   }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
+                            </div>
+                            {% if form.new_password1.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.new_password1.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-1 mb-4">
+                            <label for="{{ form.new_password2.id_for_label }}" class="form-label">
+                                Подтвердите новый пароль
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+                                {{ form.new_password2|add_class:"form-control"|attr:"placeholder:Подтвердите новый пароль"   }}
+                                <span class="input-group-text password-toggle">
+                                <i class="bi bi-eye-slash"></i>
+                            </span>
+                            </div>
+                            {% if form.new_password2.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.new_password2.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Изменить пароль
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
