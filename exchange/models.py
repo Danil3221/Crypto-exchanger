@@ -15,14 +15,14 @@ class Currency(models.Model):
         return f"{self.name} ({self.symbol})"
 
 
-class Order(models.Model):
-    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, null=True, blank=True, verbose_name='Пользователь')
-    currency_from = models.ForeignKey(Currency, related_name='from_currency', on_delete=models.CASCADE, verbose_name='Валюта отправления')
-    currency_to = models.ForeignKey(Currency, related_name='to_currency', on_delete=models.CASCADE, verbose_name='Валюта получения')
-    amount_from = models.DecimalField(max_digits=20, decimal_places=8, verbose_name='Сумма отправления')
-    amount_to = models.DecimalField(max_digits=20, decimal_places=8, verbose_name='Сумма получения')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания заявки')
+class ExchangeOrder(models.Model):
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
+    from_currency = models.CharField(max_length=10)
+    to_currency = models.CharField(max_length=10)
+    amount = models.FloatField()
+    received_amount = models.FloatField()
+    timestamp = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, default='Pending')
 
     def __str__(self):
-        username = self.user.username if self.user else 'Anonymous'
-        return f"{username}: {self.amount_from} {self.currency_from.symbol} → {self.amount_to} {self.currency_to.symbol}"
+        return f"{self.amount} {self.from_currency} to {self.to_currency}"

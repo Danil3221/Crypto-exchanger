@@ -1,50 +1,65 @@
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.views import View
 
-from .models import Currency, Order
 from .forms import ExchangeForm
 import requests
 
-
-def fetch_rates():
-    # Пример: Используем CoinGecko API для получения курсов BTC и ETH к USD
-    url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
-    response = requests.get(url).json()
-
-    btc_rate = response['bitcoin']['usd']
-    eth_rate = response['ethereum']['usd']
-
-    # Обновляем курсы в базе данных
-    Currency.objects.update_or_create(symbol='BTC', defaults={'name': 'Bitcoin', 'rate': btc_rate})
-    Currency.objects.update_or_create(symbol='ETH', defaults={'name': 'Ethereum', 'rate': eth_rate})
+import requests
+from django.shortcuts import render, redirect
+from .forms import ExchangeForm
+from .models import ExchangeOrder
 
 
-class ExchangeView(View):
-    form_class = ExchangeForm
-    template_name = 'exchange/index.html'
+def get_exchange_rate(from_currency, to_currency):
+    symbol = f"{from_currency}{to_currency}"
+    url = f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}"
+    response = requests.get(url)
+    data = response.json()
+    if 'price' in data:
+        return float(data['price'])
+    raise ValueError("Invalid currency pair")
 
-    def get(self, request):
-        form = self.form_class()
-        return render(request, self.template_name, {'form': form})
 
-    def post(self, request):
-        form = self.form_class(request.POST)
+def exchange_view(request):
+    if request.method == 'POST':
+        form = ExchangeForm(request.POST)
         if form.is_valid():
-            from_currency = form.cleaned_data['from_currency']
-            to_currency = form.cleaned_data['to_currency']
-            amount = form.cleaned_data['amount']
-            # Конвертация: from_currency → USD → to_currency
-            usd_amount = amount * from_currency.rate
-            converted_amount = usd_amount / to_currency.rate
-            Order.objects.create(
-                user=[None, request.user][request.user.is_authenticated],
-                currency_from=from_currency,
-                currency_to=to_currency,
-                amount_from=amount,
-                amount_to=converted_amount
-            )
-            return redirect('exchange:index')
-        else:
-            return render(request, self.template_name, {'form': form})
+            try:
+                from_curr = form.cleaned_data['from_currency']
+                to_curr = form.cleaned_data['to_currency']
+                amount = form.cleaned_data['amount']
 
+                rate = get_exchange_rate(from_curr, to_curr)
+                received = amount * rate
+
+                order = ExchangeOrder(
+                    user=request.user,
+                    from_currency=from_curr,
+                    to_currency=to_curr,
+                    amount=amount,
+                    received_amount=received
+                )
+                order.save()
+
+                return render(request, 'exchange/exchange_result.html', {
+                    'order': order,
+                    'rate': rate
+                })
+
+            except Exception as e:
+                error = f"Error: {str(e)}"
+                return render(request, 'exchange/exchange.html', {'form': form, 'error': error})
+    else:
+        form = ExchangeForm()
+
+    return render(request, 'exchange/exchange.html', {'form': form})
+
+
+def get_rate(request, from_currency, to_currency):
+    try:
+        rate = get_exchange_rate(from_currency, to_currency)
+        return JsonResponse({'rate': rate})
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
