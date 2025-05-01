@@ -1,7 +1,6 @@
 from django import forms
 from .models import Currency
 
-
 # class ExchangeForm(forms.Form):
 #     from_currency = forms.ModelChoiceField(queryset=Currency.objects.all())
 #     to_currency = forms.ModelChoiceField(queryset=Currency.objects.all())
@@ -32,7 +31,9 @@ CURRENCY_CHOICES = [
 
 class ExchangeForm(forms.Form):
     from_currency = forms.ChoiceField(choices=CURRENCY_CHOICES)
-    to_currency = forms.ChoiceField(choices=[('USDT', 'Tether'),])
+    from_ammount = forms.FloatField(min_value=0.0001)
+    to_currency = forms.ChoiceField(choices=CURRENCY_CHOICES)
+    to_ammount = forms.FloatField(min_value=0.0001)
     amount = forms.FloatField(min_value=0.0001)
 
     def __init__(self, *args, **kwargs):
@@ -40,9 +41,16 @@ class ExchangeForm(forms.Form):
         self.fields['from_currency'].widget.attrs.update({
             'class': 'form-control'
         })
+        self.fields['from_ammount'].widget.attrs.update({
+            'class': 'form-control'
+        })
         self.fields['to_currency'].widget.attrs.update({
             'class': 'form-control'
         })
+        self.fields['to_ammount'].widget.attrs.update({
+            'class': 'form-control',
+        })
+        self.fields['to_ammount'].disabled = True
         self.fields['amount'].widget.attrs.update({
             'class': 'form-control'
         })

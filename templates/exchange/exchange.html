@@ -7,25 +7,29 @@
         async function updateRate() {
             const from = document.getElementById('id_from_currency').value;
             const to = document.getElementById('id_to_currency').value;
-            const amount = document.getElementById('id_amount').value;
+            const from_amount = document.getElementById('id_from_ammount').value;
 
-            if (!from || !to || !amount) return;
+            if (from_amount.length === 0) document.getElementById('id_to_ammount').value = '';
 
-            try {
-                const response = await fetch(`/get_rate/${from}/${to}/`);
-                const data = await response.json();
+            if (from || to || from_amount) {
+                try {
+                    const response = await fetch(`/get_rate/${from}/${to}/`);
+                    const data = await response.json();
 
-                if (data.error) {
-                    document.getElementById('rate-display').innerHTML = data.error;
-                    document.getElementById('received-amount').innerHTML = '';
-                    return;
+                    if (data.error) {
+                        document.getElementById('rate-display').innerHTML = data.error;
+                        document.getElementById('received-amount').innerHTML = '';
+                        return;
+                    }
+
+                    const received = (from_amount * data.rate).toFixed(8);
+                    document.getElementById('rate-display').innerHTML = `Курс обмена: 1 ${from} = ${data.rate} ${to}`;
+                    {#document.getElementById('received-amount').innerHTML = `You will receive: ${received} ${to}`;#}
+
+                    document.getElementById('id_to_ammount').value = received;
+                } catch (e) {
+                    console.error(e);
                 }
-
-                const received = (amount * data.rate).toFixed(8);
-                document.getElementById('rate-display').innerHTML = `Курс обмена: 1 ${from} = ${data.rate} ${to}`;
-                document.getElementById('received-amount').innerHTML = `You will receive: ${received} ${to}`;
-            } catch (e) {
-                console.error(e);
             }
         }
     </script>
@@ -34,88 +38,72 @@
 
 {% block content %}
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="card shadow-lg mt-4">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">
-                        <i class="bi bi-arrow-repeat me-2"></i>Конвертация активов
-                    </h3>
-                </div>
-                <div class="card-body p-4">
-                    <form method="post" class="needs-validation novalidate">
-                        {% csrf_token %}
-                        <!-- Поле: Из валюты -->
-                        <div class="mb-4">
-                            <label for="{{ form.from_currency.id_for_label }}" class="form-label">
-                                <i class="bi bi-currency-exchange me-2"></i>Отдаете
-                            </label>
-                            <div class="input-group">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg mt-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                    <i class="bi bi-arrow-repeat me-2"></i>Конвертация активов
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" class="needs-validation novalidate">
+                    {% csrf_token %}
+                    <!-- Поле: Из валюты -->
+                    <div class="mb-4">
+                        <label for="{{ form.from_currency.id_for_label }}" class="form-label">
+                            <i class="bi bi-currency-exchange me-2"></i>Отдаете
+                        </label>
+                        <div class="input-group">
+                            {{ form.from_ammount }}
                             <span class="input-group-text">
                                 <i class="bi bi-coin"></i>
                             </span>
-                                {{ form.from_currency }}
-                            </div>
-                            {% if form.from_currency.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.from_currency.errors.0 }}
-                                </div>
-                            {% endif %}
+                            {{ form.from_currency }}
                         </div>
+                        {% if form.from_currency.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.from_currency.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
 
-                        <!-- Поле: В валюту -->
-                        <div class="mb-4">
-                            <label for="{{ form.to_currency.id_for_label }}" class="form-label">
-                                <i class="bi bi-wallet2 me-2"></i>Получаете
-                            </label>
-                            <div class="input-group">
+                    <!-- Поле: В валюту -->
+                    <div class="mb-4">
+                        <label for="{{ form.to_currency.id_for_label }}" class="form-label">
+                            <i class="bi bi-wallet2 me-2"></i>Получаете
+                        </label>
+                        <div class="input-group">
+                            {{ form.to_ammount }}
                             <span class="input-group-text">
                                 <i class="bi bi-cash-stack"></i>
                             </span>
-                                {{ form.to_currency }}
+                            {{ form.to_currency }}
+                        </div>
+                        {% if form.to_currency.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.to_currency.errors.0 }}
                             </div>
-                            {% if form.to_currency.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.to_currency.errors.0 }}
-                                </div>
-                            {% endif %}
-                        </div>
-                        <!-- Поле: Сумма -->
-                        <div class="mb-1">
-                            <label for="{{ form.amount.id_for_label }}" class="form-label">
-                                <i class="bi bi-calculator me-2"></i>Сумма
-                            </label>
-                            <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="bi bi-123"></i>
-                            </span>
-                                {{ form.amount }}
-                            </div>
-                            {% if form.amount.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.amount.errors.0 }}
-                                </div>
-                            {% endif %}
-                            <small class="form-text text-muted mt-1">Минимальная сумма: 0.00000001</small>
-                        </div>
-                        <div class="mb-3">
-                            <div id="rate-display"></div>
-                            <div id="received-amount"></div>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100 py-2" id="submitBtn">
-                            <span class="spinner-border spinner-border-sm d-none" id="spinner"></span>
-                            <i class="bi bi-arrow-right-circle me-2"></i>Обменять
-                        </button>
-                    </form>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <div id="rate-display"></div>
+{#                        <div id="received-amount"></div>#}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2" id="submitBtn">
+                        <span class="spinner-border spinner-border-sm d-none" id="spinner"></span>
+                        <i class="bi bi-arrow-right-circle me-2"></i>Обменять
+                    </button>
+                </form>
 
 
-                    <script>
-                        document.getElementById('id_from_currency').addEventListener('change', updateRate);
-                        document.getElementById('id_to_currency').addEventListener('change', updateRate);
-                        document.getElementById('id_amount').addEventListener('input', updateRate);
-                        // Initial update
-                        updateRate();
-                    </script>
-                </div>
+                <script>
+                    document.getElementById('id_from_currency').addEventListener('change', updateRate);
+                    document.getElementById('id_to_currency').addEventListener('change', updateRate);
+                    document.getElementById('id_from_ammount').addEventListener('input', updateRate);
+                    // Initial update
+                    updateRate();
+                </script>
             </div>
         </div>
+    </div>
 {% endblock %}
