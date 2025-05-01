@@ -9,12 +9,24 @@ from django.core.mail import send_mail
 from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import View
-from django.contrib.auth.views import LoginView, PasswordResetView
-from django.views.generic import FormView
+from django.contrib.auth.views import LoginView, PasswordResetView, PasswordChangeView
+from django.views.generic import FormView, TemplateView
 
 from app_users.forms import LoginForm, RegisterForm, CustomPasswordResetForm
 from app_users.models import Buyer
 from crypto_exchange import settings
+
+
+class HomeView(TemplateView):
+    template_name = 'home/home_base.html'
+
+
+class SettingsView(PasswordChangeView):
+    template_name = 'home/settings.html'
+
+
+class HistoryView(TemplateView):
+    template_name = 'home/history.html'
 
 
 class CustomLogoutView(View):

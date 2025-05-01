@@ -7,6 +7,5 @@ urlpatterns = [
     path('', include('exchange.urls')),
     path('', include('app_users.urls')),
     path('', include('app_reference.urls')),
-    path('', include('app_home.urls')),
     path('accounts/', include("django.contrib.auth.urls")),
 ]

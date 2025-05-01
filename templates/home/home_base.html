@@ -21,13 +21,13 @@
                     <a class='nav-link' href="#">
                         <i class="bi bi-arrow-left-right me-2"></i> Обмен
                     </a>
-                    <a class="nav-link {% if request.path == '/history/' %}nav-link-active{% endif %}" href="{% url 'app_home:history' %}">
+                    <a class="nav-link {% if request.path == '/history/' %}nav-link-active{% endif %}" href="{% url 'app_users:history' %}">
                         <i class="bi bi-clock-history me-2"></i> История
                     </a>
                     {#                    <a class="nav-link" href="#">#}
                     {#                        <i class="bi bi-shield-lock me-2"></i> Безопасность#}
                     {#                    </a>#}
-                    <a class="nav-link {% if request.path == '/settings/' %}nav-link-active{% endif %}" href="{% url 'app_home:settings' %}">
+                    <a class="nav-link {% if request.path == '/settings/' %}nav-link-active{% endif %}" href="{% url 'app_users:settings' %}">
                         <i class="bi bi-gear me-2"></i> Настройки
                     </a>
                     <a class="nav-link text-danger" href="{% url 'app_users:logout' %}">
