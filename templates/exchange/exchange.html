@@ -24,7 +24,6 @@
 
                     const received = (from_amount * data.rate).toFixed(8);
                     document.getElementById('rate-display').innerHTML = `Курс обмена: 1 ${from} = ${data.rate} ${to}`;
-                    {#document.getElementById('received-amount').innerHTML = `You will receive: ${received} ${to}`;#}
 
                     document.getElementById('id_to_ammount').value = received;
                 } catch (e) {

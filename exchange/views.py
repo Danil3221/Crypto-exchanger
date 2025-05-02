@@ -13,8 +13,12 @@ from .models import ExchangeOrder
 
 
 def get_exchange_rate(from_currency, to_currency):
+    if from_currency == to_currency:
+        return 1.0
+
     symbol = f"{from_currency}{to_currency}"
     url = f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}"
+    print(url)
     response = requests.get(url)
     data = response.json()
     if 'price' in data:
@@ -59,7 +63,12 @@ def exchange_view(request):
 
 def get_rate(request, from_currency, to_currency):
     try:
-        rate = get_exchange_rate(from_currency, to_currency)
+        if from_currency == 'USDT':
+            from_currency, to_currency = to_currency, from_currency
+            rate = 1 / get_exchange_rate(from_currency, to_currency)
+        else:
+            rate = get_exchange_rate(from_currency, to_currency)
+
         return JsonResponse({'rate': rate})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=400)
