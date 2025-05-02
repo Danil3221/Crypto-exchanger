@@ -51,6 +51,3 @@ class ExchangeForm(forms.Form):
             'class': 'form-control',
         })
         self.fields['to_amount'].disabled = True
-        self.fields['amount'].widget.attrs.update({
-            'class': 'form-control'
-        })
