@@ -18,7 +18,6 @@ def get_exchange_rate(from_currency, to_currency):
 
     symbol = f"{from_currency}{to_currency}"
     url = f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}"
-    print(url)
     response = requests.get(url)
     data = response.json()
     if 'price' in data:
