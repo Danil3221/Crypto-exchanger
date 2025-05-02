@@ -54,7 +54,11 @@
 
             } catch (e) {
                 clearInterval(updateInterval);
-                document.getElementById('rate-text').textContent = e.message;
+                if (e.message === `Invalid currency pair`) {
+                    document.getElementById('rate-text').textContent = `Неверная валютная пара`
+                } else {
+                    document.getElementById('rate-text').textContent = e.message;
+                }
                 document.getElementById('id_to_amount').value = '';
             }
         }
@@ -185,25 +189,6 @@
                                 </div>
                             {% endif %}
                         </div>
-                        <!-- Поле: Сумма -->
-{#                        <div class="mb-1">#}
-{#                            <label for="{{ form.amount.id_for_label }}" class="form-label">#}
-{#                                <i class="bi bi-calculator me-2"></i>Сумма#}
-{#                            </label>#}
-{#                            <div class="input-group">#}
-{#                                                    <span class="input-group-text">#}
-{#                                                        <i class="bi bi-123"></i>#}
-{#                                                    </span>#}
-{#                                {{ form.amount }}#}
-{#                            </div>#}
-{#                            {% if form.amount.errors %}#}
-{#                                <div class="invalid-feedback d-block">#}
-{#                                    {{ form.amount.errors.0 }}#}
-{#                                </div>#}
-{#                            {% endif %}#}
-{#                            <small class="form-text text-muted mt-1">Минимальная сумма: 0.00000001</small>#}
-{#                        </div>#}
-
                         <div class="mb-3">
                             <div id="rate-display"></div>
                             <div id="received-amount"></div>
