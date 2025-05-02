@@ -34,7 +34,6 @@ class ExchangeForm(forms.Form):
     from_amount = forms.FloatField(min_value=0.0001)
     to_currency = forms.ChoiceField(choices=CURRENCY_CHOICES)
     to_amount = forms.FloatField(min_value=0.0001)
-    amount = forms.FloatField(min_value=0.0001)
 
     def __init__(self, *args, **kwargs):
         response = super().__init__(*args, **kwargs)
