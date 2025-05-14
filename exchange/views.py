@@ -12,17 +12,43 @@ from .forms import ExchangeForm
 from .models import ExchangeOrder
 
 
+# views.py (модифицированная функция get_exchange_rate)
 def get_exchange_rate(from_currency, to_currency):
-    if from_currency == to_currency:
-        return 1.0
+    try:
+        # Получаем цены обеих валют в USDT
+        def get_usdt_price(currency):
+            if currency == 'USDT':
+                return 1.0
+            symbol = f"{currency}USDT"
+            response = requests.get(f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}")
+            data = response.json()
+            return float(data['price']) if 'price' in data else None
 
-    symbol = f"{from_currency}{to_currency}"
-    url = f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}"
-    response = requests.get(url)
-    data = response.json()
-    if 'price' in data:
-        return float(data['price'])
-    raise ValueError("Invalid currency pair")
+        from_price = get_usdt_price(from_currency)
+        to_price = get_usdt_price(to_currency)
+
+        if not from_price or not to_price:
+            raise ValueError("Не удалось получить курс для сравнения")
+
+        # Определяем базовую валюту (более дорогую)
+        if from_price >= to_price:
+            base_currency = from_currency
+            quote_currency = to_currency
+            rate = from_price / to_price
+        else:
+            base_currency = to_currency
+            quote_currency = from_currency
+            rate = to_price / from_price
+
+        return {
+            'rate': rate,
+            'base': base_currency,
+            'quote': quote_currency,
+            'is_reversed': base_currency != from_currency
+        }
+
+    except Exception as e:
+        raise ValueError(f"Ошибка получения курса: {str(e)}")
 
 
 def exchange_view(request):
@@ -34,8 +60,8 @@ def exchange_view(request):
                 to_curr = form.cleaned_data['to_currency']
                 amount = form.cleaned_data['amount']
 
-                rate = get_exchange_rate(from_curr, to_curr)
-                received = amount * rate
+                rate_data = get_exchange_rate(from_curr, to_curr)
+                received = amount * rate_data['rate']
 
                 order = ExchangeOrder(
                     user=request.user,
@@ -48,12 +74,14 @@ def exchange_view(request):
 
                 return render(request, 'exchange/exchange_result.html', {
                     'order': order,
-                    'rate': rate
+                    'rate_data': rate_data
                 })
 
             except Exception as e:
                 error = f"Error: {str(e)}"
                 return render(request, 'exchange/exchange.html', {'form': form, 'error': error})
+        return render(request, 'exchange/exchange.html', {'form': form})
+
     else:
         form = ExchangeForm()
 
@@ -62,12 +90,12 @@ def exchange_view(request):
 
 def get_rate(request, from_currency, to_currency):
     try:
-        if from_currency == 'USDT':
-            from_currency, to_currency = to_currency, from_currency
-            rate = 1 / get_exchange_rate(from_currency, to_currency)
-        else:
-            rate = get_exchange_rate(from_currency, to_currency)
-
-        return JsonResponse({'rate': rate})
+        rate_data = get_exchange_rate(from_currency, to_currency)
+        return JsonResponse({
+            'rate': rate_data['rate'],
+            'base': rate_data['base'],
+            'quote': rate_data['quote'],
+            'inverse': rate_data['is_reversed']
+        })
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=400)

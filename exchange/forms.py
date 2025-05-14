@@ -49,4 +49,4 @@ class ExchangeForm(forms.Form):
         self.fields['to_amount'].widget.attrs.update({
             'class': 'form-control',
         })
-        self.fields['to_amount'].disabled = True
+        self.fields['to_amount'].widget.attrs['readonly'] = True

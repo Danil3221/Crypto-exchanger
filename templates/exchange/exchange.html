@@ -15,7 +15,7 @@
                     </h3>
                 </div>
                 <div class="card-body p-4">
-                    <form method="post" class="needs-validation novalidate">
+                    <form method="post" class="needs-validation novalidate" id="exchangeForm">
                         {% csrf_token %}
                         <!-- Поле: Из валюты -->
                         <div class="mb-4">
@@ -35,7 +35,6 @@
                                 </div>
                             {% endif %}
                         </div>
-
                         <!-- Поле: В валюту -->
                         <div class="mb-4">
                             <label for="{{ form.to_currency.id_for_label }}" class="form-label">

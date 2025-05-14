@@ -6,7 +6,6 @@
 <body>
     <h1>Exchange Successful!</h1>
     <p>You exchanged {{ order.amount }} {{ order.from_currency }} to {{ order.received_amount }} {{ order.to_currency }}</p>
-    <p>Rate: 1 {{ order.from_currency }} = {{ rate }} {{ order.to_currency }}</p>
-    <a href="/">Make another exchange</a>
+<p>Rate: 1 {{ rate_data.base }} = {% if rate_data.inverse %}{{ 1/rate_data.rate|floatformat:6 }} {% else %}{{ rate_data.rate|floatformat:6 }} {% endif %} {{ rate_data.quote }}</p>
 </body>
 </html>

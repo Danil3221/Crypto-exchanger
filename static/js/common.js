@@ -34,12 +34,3 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
-
-// Анимация при клике на иконку
-document.querySelector('.swap-icon').addEventListener('click', () => {
-    const orbits = document.querySelector('.swap-orbits');
-    orbits.style.animation = 'swapOrbit 1s linear infinite';
-    setTimeout(() => {
-        orbits.style.animation = 'swapOrbit 3s linear infinite';
-    }, 1000);
-});

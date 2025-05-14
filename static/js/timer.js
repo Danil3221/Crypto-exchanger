@@ -12,51 +12,59 @@ async function updateRate() {
     if (!from || !to || !amount) {
         document.getElementById('rate-display').style.display = 'none';
         document.getElementById('id_to_amount').value = '';
-        return;
+        // return;
     }
 
     document.getElementById('rate-display').style.display = 'inline-flex';
     const newCacheKey = `${from}_${to}`;
     const cached = rateCache[newCacheKey];
+    let rate;
 
     try {
-        let rate;
         if (!cached || Date.now() - cached.timestamp > CACHE_DURATION || cacheKey !== newCacheKey) {
             const response = await fetch(`/get_rate/${from}/${to}/`);
             const data = await response.json();
             if (data.error) throw new Error(data.error);
+            const rate = data.inverse ? (1 / data.rate).toFixed(8) : data.rate;
+            const rateText = `1 ${data.base} = ${data.rate.toFixed(8)} ${data.quote}`;
 
-            rate = data.rate;
             rateCache[newCacheKey] = {
                 rate: rate,
                 timestamp: Date.now()
             };
-
+            const received = data.is_reversed
+            ? (amount / data.rate).toFixed(8)
+            : (amount * data.rate).toFixed(8);
             // Обновляем только при изменении курса
-            updateRateDisplay(from, to, rate);
+            updateRateDisplay(rateText);
 
             cacheKey = newCacheKey;
             currentTimer = 15;
             startTimer();
+            updateAmountDisplay(amount, rate, to);
         } else {
             rate = cached.rate;
+            updateAmountDisplay(amount, rate, to);
+
         }
 
         // Всегда обновляем сумму
-        updateAmountDisplay(amount, rate, to);
+
+
 
     } catch (e) {
         clearInterval(updateInterval);
         if (e.message === `Invalid currency pair`) {
             document.getElementById('rate-text').textContent = `Неверная валютная пара`
         } else {
-            document.getElementById('rate-text').textContent = e.message;
+            document.getElementById('rate-text').textContent = `${e.message}`;
         }
         document.getElementById('id_to_amount').value = '';
     }
+
 }
 
-function updateRateDisplay(from, to, rate) {
+function updateRateDisplay(rateInfo) {
     const rateText = document.getElementById('rate-text');
     if (!rateText) {
         // Первоначальное создание элементов
@@ -69,17 +77,35 @@ function updateRateDisplay(from, to, rate) {
                     </svg>
                     <div class="timer-text" id="timer-text">15</div>
                 </div>
-                <span id="rate-text">1 ${from} = ${rate} ${to}</span>
+                <span id="rate-text">${rateInfo}</span>
             </div>
         `;
     } else {
-        rateText.textContent = `1 ${from} = ${rate} ${to}`;
+        rateText.textContent = `${rateInfo}`;
     }
 }
 
 function updateAmountDisplay(amount, rate, to) {
-    const received = (amount * rate).toFixed(8);
-    document.getElementById('id_to_amount').value = received;
+    // 1. Выносим обновление значения в отдельную функцию
+    const updateField = () => {
+        const received = (amount * rate).toFixed(8);
+        document.getElementById('id_to_amount').value = received;
+    };
+
+    // 2. Обновляем поле сразу
+    updateField();
+
+    // 3. Вешаем обработчик ТОЛЬКО ОДИН РАЗ
+    const form = document.getElementById('exchangeForm');
+    if (!form._handlerAdded) { // Защита от дублирования
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Важно!
+            updateField();
+            this.submit(); // Ручная отправка после обновления
+
+        });
+        form._handlerAdded = true;
+    }
 }
 
 function startTimer() {
