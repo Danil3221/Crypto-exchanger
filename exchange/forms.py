@@ -50,3 +50,4 @@ class ExchangeForm(forms.Form):
             'class': 'form-control',
         })
         self.fields['to_amount'].widget.attrs['readonly'] = True
+        self.fields['to_amount'].widget.attrs['style'] = "background-color: #e9ecef;"
