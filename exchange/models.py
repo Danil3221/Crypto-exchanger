@@ -21,7 +21,7 @@ class Assets(models.Model):
 
 
 class ExchangeOrder(models.Model):
-    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, verbose_name='Пользователь')
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, verbose_name='Пользователь', null=True)
     from_currency = models.ForeignKey(Assets,  related_name='from_currency', on_delete=models.CASCADE,
                                       verbose_name='От пользователя')
     to_currency = models.ForeignKey(Assets, related_name='to_currency', on_delete=models.CASCADE,

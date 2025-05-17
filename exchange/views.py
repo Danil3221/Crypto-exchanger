@@ -52,9 +52,12 @@ def exchange_view(request):
             to_currency = form.cleaned_data['to_currency']
             from_amount = form.cleaned_data['from_amount']
             to_amount = form.cleaned_data['to_amount']
-
+            if request.user.is_anonymous:
+                user = None
+            else:
+                user = request.user
             order = ExchangeOrder(
-                user=request.user,
+                user=user,
                 from_currency=from_currency,
                 to_currency=to_currency,
                 amount=from_amount,
