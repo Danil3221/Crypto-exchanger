@@ -22,6 +22,9 @@ async function updateRate() {
 
     try {
         if (!cached || Date.now() - cached.timestamp > CACHE_DURATION || cacheKey !== newCacheKey) {
+            if (from === to) {
+                throw new Error(`Исходная и целевая валюты не могут совпадать!`);
+            }
             const response = await fetch(`/get_rate/${from}/${to}/`);
             const data = await response.json();
             if (data.error) throw new Error(data.error);

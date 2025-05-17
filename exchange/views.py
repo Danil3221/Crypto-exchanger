@@ -48,35 +48,29 @@ def exchange_view(request):
     if request.method == 'POST':
         form = ExchangeForm(request.POST)
         if form.is_valid():
-            try:
-                from_currency = form.cleaned_data['from_currency']
-                to_currency = form.cleaned_data['to_currency']
-                from_amount = form.cleaned_data['from_amount']
-                to_amount = form.cleaned_data['to_amount']
+            from_currency = form.cleaned_data['from_currency']
+            to_currency = form.cleaned_data['to_currency']
+            from_amount = form.cleaned_data['from_amount']
+            to_amount = form.cleaned_data['to_amount']
 
-                order = ExchangeOrder(
-                    user=request.user,
-                    from_currency=from_currency,
-                    to_currency=to_currency,
-                    amount=from_amount,
-                    received_amount=to_amount
-                )
-                order.save()
+            order = ExchangeOrder(
+                user=request.user,
+                from_currency=from_currency,
+                to_currency=to_currency,
+                amount=from_amount,
+                received_amount=to_amount
+            )
+            order.save()
 
-                return render(request, 'exchange/exchange_result.html', {
-                    'order': order,
-                    # 'rate_data': rate_data
-                })
-            except Exception as e:
-                raise e
-                error = f"Error: {str(e)}"
-                return render(request, 'exchange/exchange.html', {'form': form, 'error': error})
+            return render(request, 'exchange/exchange_result.html', {
+                'order': order,
+            })
+
         return render(request, 'exchange/exchange.html', {'form': form})
-
-    else:
+    elif request.method == 'GET':
         form = ExchangeForm()
 
-    return render(request, 'exchange/exchange.html', {'form': form})
+        return render(request, 'exchange/exchange.html', {'form': form})
 
 
 def get_rate(request, from_currency, to_currency):
