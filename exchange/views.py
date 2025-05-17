@@ -56,28 +56,26 @@ def exchange_view(request):
         form = ExchangeForm(request.POST)
         if form.is_valid():
             try:
-                from_curr = form.cleaned_data['from_currency']
-                to_curr = form.cleaned_data['to_currency']
-                amount = form.cleaned_data['amount']
-
-                rate_data = get_exchange_rate(from_curr, to_curr)
-                received = amount * rate_data['rate']
+                from_currency = form.cleaned_data['from_currency']
+                to_currency = form.cleaned_data['to_currency']
+                from_amount = form.cleaned_data['from_amount']
+                to_amount = form.cleaned_data['to_amount']
 
                 order = ExchangeOrder(
                     user=request.user,
-                    from_currency=from_curr,
-                    to_currency=to_curr,
-                    amount=amount,
-                    received_amount=received
+                    from_currency=from_currency,
+                    to_currency=to_currency,
+                    amount=from_amount,
+                    received_amount=to_amount
                 )
                 order.save()
 
                 return render(request, 'exchange/exchange_result.html', {
                     'order': order,
-                    'rate_data': rate_data
+                    # 'rate_data': rate_data
                 })
-
             except Exception as e:
+                raise e
                 error = f"Error: {str(e)}"
                 return render(request, 'exchange/exchange.html', {'form': form, 'error': error})
         return render(request, 'exchange/exchange.html', {'form': form})

@@ -1,5 +1,5 @@
 from django.core.management import BaseCommand
-from exchange.models import Currency
+from exchange.models import Assets
 import requests
 
 
@@ -18,7 +18,7 @@ class Command(BaseCommand):
         )
 
         for currency in currencies:
-            currency_added, _ = Currency.objects.get_or_create(
+            currency_added, _ = Assets.objects.get_or_create(
                 name=currency['name'],
                 symbol=currency['symbol'],
                 rate=currency['rate'],

@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from crypto_exchange import settings
 
 
-class Currency(models.Model):
+class Assets(models.Model):
     symbol = models.CharField(max_length=10, unique=True, verbose_name='Символ валюты')  # Например: BTC, ETH
     name = models.CharField(max_length=100, verbose_name='Название валюты')  # Bitcoin, Ethereum
     rate = models.DecimalField(max_digits=20, decimal_places=8, verbose_name='Курс к USD')  # Курс к USD
@@ -24,5 +24,9 @@ class ExchangeOrder(models.Model):
     timestamp = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=20, default='Pending')
 
+    class Meta:
+        verbose_name = 'Транзакция'
+        verbose_name_plural = 'Транзакции'
+
     def __str__(self):
-        return f"{self.amount} {self.from_currency} to {self.to_currency}"
+        return f"Получаем от пользователя {self.amount} ({self.from_currency}) отдаем {self.received_amount} ({self.to_currency})"

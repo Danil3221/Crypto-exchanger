@@ -1,8 +1,8 @@
 from django.contrib import admin
-from .models import Currency, ExchangeOrder
+from .models import Assets, ExchangeOrder
 
 
-@admin.register(Currency)
+@admin.register(Assets)
 class CurrencyAdmin(admin.ModelAdmin):
     list_display = ('name', 'symbol', 'rate')
 

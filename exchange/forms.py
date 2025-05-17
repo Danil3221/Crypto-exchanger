@@ -1,5 +1,5 @@
 from django import forms
-from .models import Currency
+from .models import Assets
 
 # class ExchangeForm(forms.Form):
 #     from_currency = forms.ModelChoiceField(queryset=Currency.objects.all())
@@ -24,7 +24,7 @@ from django import forms
 CURRENCY_CHOICES = [
     ('BTC', 'Bitcoin'),
     ('ETH', 'Ethereum'),
-    ('USDT', 'Tether'),
+    ('USDT', 'USDT Tether TRC20'),
     ('BNB', 'Binance Coin'),
 ]
 
