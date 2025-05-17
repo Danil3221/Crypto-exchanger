@@ -6,13 +6,17 @@ from crypto_exchange import settings
 
 
 class Assets(models.Model):
-    symbol = models.CharField(max_length=10, unique=True, verbose_name='Символ валюты')  # Например: BTC, ETH
-    name = models.CharField(max_length=100, verbose_name='Название валюты')  # Bitcoin, Ethereum
-    rate = models.DecimalField(max_digits=20, decimal_places=8, verbose_name='Курс к USD')  # Курс к USD
-    last_updated = models.DateTimeField(auto_now=True, verbose_name='Дата обновления курса')
+    code = models.CharField(max_length=10, verbose_name='Символ валюты')  # Например: BTC, ETH
+    name = models.CharField(max_length=100, verbose_name='Название валюты', unique=True)  # Bitcoin, Ethereum
+    type_active = models.CharField(max_length=50, verbose_name='Тип актива',
+                                   choices=[('crypto', 'Цифровая валюта'), ('fiat', 'Фиатная валюта')],)
+
+    class Meta:
+        verbose_name = 'Актив'
+        verbose_name_plural = 'Активы'
 
     def __str__(self):
-        return f"{self.name} ({self.symbol})"
+        return f"{self.name} ({self.code})"
 
 
 class ExchangeOrder(models.Model):

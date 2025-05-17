@@ -5,23 +5,24 @@ import requests
 
 class Command(BaseCommand):
     def handle(self, *args, **options):
-        self.stdout.write('Create orders')
-        url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
-        response = requests.get(url).json()
+        self.stdout.write('Create assets')
 
-        btc_rate = response['bitcoin']['usd']
-        eth_rate = response['ethereum']['usd']
+        assets = (
+            {'name': 'Bitcoin', 'code': 'BTC', 'type_active': 'crypto'},
+            {'name': 'Ethereum', 'code': 'ETH', 'type_active': 'crypto'},
+            {'name': 'Binance Coin', 'code': 'BNB', 'type_active': 'crypto'},
 
-        currencies = (
-            {'name': 'Bitcoin', 'rate': btc_rate, 'symbol': 'BTC'},
-            {'name': 'Ethereum', 'rate': eth_rate, 'symbol': 'ETH'}
+            {'name': 'USDT Tether TRC20', 'code': 'USDT', 'type_active': 'crypto'},
+
         )
 
-        for currency in currencies:
+        for asset in assets:
             currency_added, _ = Assets.objects.get_or_create(
-                name=currency['name'],
-                symbol=currency['symbol'],
-                rate=currency['rate'],
+                name=asset['name'],
+                code=asset['code'],
+                type_active=asset['type_active']
             )
+            if currency_added:
+                self.stdout.write(self.style.SUCCESS(f'Currency: {asset["name"]} added'))
 
-        self.stdout.write(self.style.SUCCESS(f'Currency: {",".join([c["name"] for c in currencies])} added'))
+
