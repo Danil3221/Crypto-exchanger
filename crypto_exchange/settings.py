@@ -67,8 +67,12 @@ WSGI_APPLICATION = 'crypto_exchange.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'HOST': 'localhost',
+        'PORT': 54321,
+        'USER': 'danil',
+        'PASSWORD': 'danil322',
+        'NAME': 'db01',
     }
 }
 
