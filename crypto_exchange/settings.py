@@ -68,11 +68,11 @@ WSGI_APPLICATION = 'crypto_exchange.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'HOST': 'localhost',
-        'PORT': 54321,
-        'USER': 'danil',
-        'PASSWORD': 'danil322',
-        'NAME': 'db01',
+        'HOST': os.getenv('POSTGRES_HOST'),
+        'PORT': os.getenv('POSTGRES_PORT'),
+        'USER': os.getenv('POSTGRES_USER'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
+        'NAME': os.getenv('POSTGRES_NAME'),
     }
 }
 
