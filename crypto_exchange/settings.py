@@ -14,7 +14,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = [os.getenv('ALLOWED_HOSTS', )]
+ALLOWED_HOSTS = [os.getenv('ALLOWED_HOST', )]
 
 CSRF_TRUSTED_ORIGINS = []
 if scrf_subdomains := os.getenv('CSRF_SUBDOMAINS',):
