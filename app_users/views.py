@@ -72,7 +72,7 @@ class CustomRegisterView(FormView):
                 reverse_lazy(
                     'app_users:registration_confirm', kwargs={'token': token}
                 )
-            ).replace('localhost', '192.168.1.108')
+            )
             message = f'Перейдите по ссылке для подтверждения регистрации: {confirm_link}\n'
             if new_password:
                 message += f'\nВаш пароль: {new_password}\n'
