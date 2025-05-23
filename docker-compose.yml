@@ -8,27 +8,38 @@ services:
     volumes:
       - ./../data:/var/lib/postgresql/data  # Том для сохранения данных
 
+  redis:
+    image: redis:latest
+    restart: always
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
   crypto_exchange:
     build:
       dockerfile: Dockerfile
       context: .
+    restart: always
     env_file:
       - .env
     image: django-app:latest
     container_name: django-app
     depends_on:
       - db
+      - redis
     volumes:
       - static_volume:/yt/static
       - media_volume:/yt/media
     command: >
-      bash -c "./manage.py collectstatic --noinput && ./manage.py migrate && ./manage.py createsuperuser --noinput && ./manage.py create_currency && gunicorn -b 0.0.0.0:8000 crypto_exchange.wsgi:application"
+      bash -c "./manage.py collectstatic --noinput && ./manage.py migrate && ./manage.py createsuperuser --noinput 2>/dev/null || true && ./manage.py create_currency && gunicorn -b 0.0.0.0:8000 crypto_exchange.wsgi:application"
   nginx:
     build:
       dockerfile: ./Dockerfile
       context: ./docker/nginx
     container_name: nginx-app
     image: nginx-app:late
+    restart: always
     volumes:
       - static_volume:/yt/static
       - media_volume:/yt/media
@@ -40,5 +51,6 @@ services:
 
 volumes:
   postgres_data:
+  redis_data:
   static_volume:
   media_volume:
