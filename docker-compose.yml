@@ -1,3 +1,5 @@
+version: "2"
+
 services:
   db:
     image: postgres
@@ -9,7 +11,7 @@ services:
       - ./../data:/var/lib/postgresql/data  # Том для сохранения данных
 
   redis:
-    image: redis:latest
+    image: redis
     restart: always
     ports:
       - "6380:6379"
@@ -23,6 +25,9 @@ services:
     restart: always
     env_file:
       - .env
+    environment:
+      - VIRTUAL_HOST=${ALLOWED_HOST}
+      - LETSENCRYPT_HOST=${ALLOWED_HOST}
     image: django-app:latest
     container_name: django-app
     depends_on:
@@ -43,14 +48,30 @@ services:
     volumes:
       - static_volume:/yt/static
       - media_volume:/yt/media
+      - certs:/etc/nginx/certs
+      - vhost:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
     depends_on:
       - crypto_exchange
     ports:
       - "${NGINX_EXTERNAL_PORT}:80"
-
+      - "${NGINX_EXTERNAL_SSL_PORT}:443"
+  acme-companion:
+    image: nginxproxy/acme-companion:2.2
+    container_name: acme-companion-app
+    volumes_from:
+      - nginx
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - acme:/etc/acme.sh
 
 volumes:
   postgres_data:
   redis_data:
   static_volume:
   media_volume:
+  certs:
+  vhost:
+  html:
+  acme:
