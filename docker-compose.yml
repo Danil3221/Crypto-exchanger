@@ -59,6 +59,7 @@ services:
       - "${NGINX_EXTERNAL_SSL_PORT}:443"
   acme-companion:
     image: nginxproxy/acme-companion:2.2
+    restart: always
     container_name: acme-companion-app
     volumes_from:
       - nginx
