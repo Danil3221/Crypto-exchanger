@@ -24,5 +24,5 @@ services:
       - db
       - redis
     command: >
-      bash -c "sleep && python ./manage.py test"
+      bash -c "sleep 10 && python ./manage.py test"
  
