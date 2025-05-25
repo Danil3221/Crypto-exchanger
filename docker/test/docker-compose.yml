@@ -1,13 +1,13 @@
 services:
   db:
     image: postgres
-    container_name: postgres-app
+    container_name: postgres-app:test
     env_file:
       - $env
 
   redis:
     image: redis
-    container_name: redis-app
+    container_name: redis-app:test
     ports:
       - "6381:6379"
 
