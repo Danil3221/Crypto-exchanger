@@ -6,7 +6,7 @@ test-job:
   stage: test
   script:
     - docker compose -f docker/test/docker-compose.yml down
-    - docker compose -f docker/test/docker-compose.yml build crypto_exchange
+    - docker compose -f docker/test/docker-compose.yml up
     - docker compose -f docker/test/docker-compose.yml up --abort-on-container-exit
 
 
