@@ -14,7 +14,7 @@ services:
   crypto_exchange:
     build:
       dockerfile: Dockerfile
-      context: ./../../.
+      context: ../../.
 
     image: django-app:latest
     container_name: django-app:test
