@@ -3,8 +3,8 @@ version: "2"
 services:
   db:
     image: postgres
-    container_name: postgres-app
     restart: always
+    container_name: postgres
     env_file:
       - .env
     volumes:
@@ -12,7 +12,6 @@ services:
 
   redis:
     image: redis
-    container_name: redis-app
     restart: always
     ports:
       - "6380:6379"
