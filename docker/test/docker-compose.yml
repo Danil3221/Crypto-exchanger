@@ -12,11 +12,11 @@ services:
       - "6381:6379"
 
   crypto_exchange:
+    image: django-app:test
     build:
       dockerfile: Dockerfile
       context: ../../.
 
-    image: django-app:latest
     container_name: django-app-test
     env_file:
       - $env
