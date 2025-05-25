@@ -1,0 +1,30 @@
+version: "2"
+
+services:
+  db:
+    image: postgres
+    container_name: postgres-app
+    env_file:
+      - $env
+
+  redis:
+    image: redis
+    container_name: redis-app
+    ports:
+      - "6381:6379"
+
+  crypto_exchange:
+    build:
+      dockerfile: Dockerfile
+      context: ./../../.
+
+    image: django-app:latest
+    container_name: django-app:test
+    env_file:
+      - $env
+    depends_on:
+      - db
+      - redis
+    command: >
+      bash -c "sleep && python ./manage.py test"
+ 
