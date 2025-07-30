@@ -38,7 +38,7 @@ services:
       - static_volume:/yt/static
       - media_volume:/yt/media
     command: >
-      bash -c "./manage.py collectstatic --noinput && ./manage.py migrate && ./manage.py createsuperuser --noinput 2>/dev/null || true && ./manage.py create_currency && gunicorn -b 0.0.0.0:8000 crypto_exchange.wsgi:application"
+      bash -c "./manage.py collectstatic --noinput && ./manage.py migrate && ./manage.py createsuperuser --noinput 2>/dev/null || true && ./manage.py add_assets && gunicorn -b 0.0.0.0:8000 crypto_exchange.wsgi:application"
   nginx:
     build:
       dockerfile: ./Dockerfile
