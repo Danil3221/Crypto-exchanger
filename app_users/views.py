@@ -87,7 +87,7 @@ class CustomRegisterView(FormView):
         messages.success(self.request,
                          'Подтвердите почту, чтобы завершить регистрацию. '
                          'Нажмите на ссылку в письме. '
-                         'Дейстие будет доступно в течение 5 минут.')
+                         'Действие будет доступно в течение 5 минут.')
         response = super().form_valid(form)
 
         return response

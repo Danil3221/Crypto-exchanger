@@ -22,7 +22,6 @@ CSRF_TRUSTED_ORIGINS = []
 if scrf_subdomains := os.getenv('CSRF_SUBDOMAINS',):
     CSRF_TRUSTED_ORIGINS += [f'http://{scrf_subdomains}', f'https://{scrf_subdomains}']
 
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -69,7 +68,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'crypto_exchange.wsgi.application'
 
 # Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 if DEBUG is False:
     DATABASES = {
         'default': {
@@ -90,8 +88,6 @@ else:
     }
 
 # Password validation
-# https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
-
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -108,8 +104,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
-
 LANGUAGE_CODE = 'ru-ru'
 
 TIME_ZONE = 'UTC'
@@ -119,19 +113,22 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
+if DEBUG is False:
+    STATIC_URL = '/static/'
+    MEDIA_URL = 'media/'
+    MEDIA_ROOT = 'media'
+    STATIC_ROOT = 'static'
+else:
+    STATIC_URL = '/static/'
 
-STATIC_URL = '/static/'
-MEDIA_URL = 'media/'
-MEDIA_ROOT = 'media'
-STATIC_ROOT = 'static'
-
+    STATICFILES_DIRS = [
+        os.path.join(BASE_DIR, 'static'),  # Путь к общей папке static
+    ]
 
 # Default primary key field type
-# https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Messages
 MESSAGE_TAGS = {
     messages.SUCCESS: 'success',
     messages.ERROR: 'danger',
@@ -139,13 +136,17 @@ MESSAGE_TAGS = {
     messages.INFO: 'info',
 }
 
-ADDRESS = 'https://pulseshift.ru'
-
 # CACHE SETTINGS
-CACHES = {
-    'default': {'BACKEND': 'django_redis.cache.RedisCache',
-                'LOCATION': os.getenv('REDIS_URL', 'redis://127.0.0.1:6379/1')}
-}
+if DEBUG is False:
+    CACHES = {
+        'default': {'BACKEND': 'django_redis.cache.RedisCache',
+                    'LOCATION': os.getenv('REDIS_URL', 'redis://127.0.0.1:6379/1')}
+    }
+else:
+    CACHES = {
+            'default': {'BACKEND': 'django_redis.cache.RedisCache',
+                        'LOCATION': 'redis://127.0.0.1:6379/1'}
+        }
 
 DV_USER_AGREE_TO_TERMS_KEY = 'user_agree_to_terms_{token}'
 DV_USER_AGREE_TO_TERMS_TIMEOUT = 300 # 5 минут
